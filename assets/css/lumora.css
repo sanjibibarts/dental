@@ -9126,3 +9126,59 @@ footer{border-top:3px solid var(--primitive-color--primary-500,#24a3b1);}
 
 /* Safety: reveal/portrait/blog images must never stay blurred (no leftover IX2 blur) */
 .team_image,.blog-item_image,.our-story_image,.about-hero_image,.home-value_image{filter:none !important;-webkit-filter:none !important;}
+
+/* ===== Fix: service_wrap horizontal scroll — white blank space (tablet/mobile) & clipped section (desktop) ===== */
+.service_wrap {
+  overflow-x: hidden;
+}
+
+/* The old trick reserved a whole extra viewport width (margin-right:-100cqw),
+   which created the white blank space at the end of the scroll on tablet/mobile.
+   Now we only cancel out the final inter-card gap so the track ends flush. */
+.scroll_list {
+  margin-right: calc(-1 * var(--_size-variables---element-spacing--8xl));
+}
+
+@media screen and (max-width: 991px) {
+  .scroll_list {
+    margin-right: calc(-1 * var(--_size-variables---element-spacing--2xl));
+  }
+}
+
+@media screen and (min-width: 992px) {
+  /* Desktop: no sticky-scroll runway needed for this horizontal carousel —
+     remove it so the section is not cut off / leaving dead vertical space */
+  .scroll-mobile_trigger {
+    height: auto;
+    padding-bottom: 0;
+  }
+
+  .scroll-mobile_camera {
+    position: relative;
+    top: auto;
+  }
+}
+
+
+/* ===== Home services carousel: guaranteed visible + no dead space ===== */
+.scroll-mobile_trigger.is-fixed-height,
+.service_wrap.is-home-carousel .scroll_track,
+.service_wrap.is-home-carousel .scroll_list,
+.service_wrap.is-home-carousel .collection-list-wrapper,
+.service_wrap.is-home-carousel .service_list,
+.service_wrap.is-home-carousel .service_item-wrap,
+.service_wrap.is-home-carousel .service_item {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+.service_wrap.is-home-carousel .scroll_list {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding-bottom: 4px;
+}
+
+.service_wrap.is-home-carousel .scroll_list::-webkit-scrollbar {
+  display: none;
+}
